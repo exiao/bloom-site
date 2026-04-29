@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=contain, user-scalable=no">
+  <title>Bloom AI: Investing Assistant</title>
+  <meta name="description" content="The most powerful way to invest with AI">
+  <meta name="theme-color" content="#000000">
+  <meta name="mobile-web-app-capable" content="yes">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Bloom AI: Investing Assistant">
+  <meta property="og:description" content="The most powerful way to invest with AI">
+  <meta property="og:url" content="https://investwithbloom.com">
+  <meta property="og:site_name" content="Bloom AI: Investing Assistant">
+  <meta property="og:image" content="images/profile.png">
+  <meta property="og:image:width" content="600">
+  <meta property="og:image:height" content="600">
+  <meta property="og:type" content="website">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:creator" content="@bloom_invest">
+  <meta name="twitter:title" content="Bloom AI: Investing Assistant">
+  <meta name="twitter:description" content="The most powerful way to invest with AI">
+  <meta name="twitter:image" content="images/profile.png">
+
+  <link rel="icon" href="images/profile.png">
+  <link rel="apple-touch-icon" href="images/profile.png">
+  <link rel="canonical" href="https://investwithbloom.com">
+
+  <link href="https://fonts.googleapis.com/css?family=M+PLUS+Rounded+1c:400,700&display=swap" rel="stylesheet">
+
+  <style>
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html, body {
+      height: 100%;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      font-family: 'M PLUS Rounded 1c', sans-serif;
+      background-color: #004643;
+      display: flex;
+      justify-content: center;
+      overflow-y: auto;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    /* Page frame with blurred background */
+    .page-frame {
+      width: 100%;
+      max-width: 100%;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      padding-top: 72px;
+      background-position: 50% 15%;
+      background-repeat: no-repeat;
+      background-size: cover;
+      background-attachment: scroll;
+    }
+
+    /* Main card */
+    .card {
+      background-image: linear-gradient(rgb(0, 70, 67), rgb(0, 70, 67));
+      border-radius: 24px;
+      width: 720px;
+      max-width: 100%;
+      height: fit-content;
+      margin-bottom: 144px;
+    }
+
+    .card-inner {
+      padding: 0 20px 100px;
+    }
+
+    /* Banner */
+    .banner-wrapper {
+      margin: 0 -20px;
+      width: calc(100% + 40px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding-bottom: 16px;
+      margin-top: 48px;
+    }
+
+    .banner-img {
+      aspect-ratio: 2 / 1;
+      width: 100%;
+      object-fit: cover;
+    }
+
+    /* Profile avatar */
+    .avatar-wrapper {
+      display: flex;
+      margin-top: -48px;
+    }
+
+    .avatar-img {
+      width: 96px;
+      height: 96px;
+      border-radius: 10000px;
+      border: 2px solid rgba(255, 254, 250, 0);
+    }
+
+    /* Text area */
+    .text-center {
+      margin-top: 12px;
+      width: 100%;
+      text-align: center;
+    }
+
+    .name-container {
+      width: 100%;
+      font-size: 36px;
+      color: rgb(255, 254, 250);
+      padding-left: 20px;
+      padding-right: 20px;
+      font-family: 'M PLUS Rounded 1c', sans-serif;
+      border-radius: 16px;
+    }
+
+    .name-text {
+      font-weight: 700;
+      font-family: 'M PLUS Rounded 1c', sans-serif;
+      text-align: center;
+    }
+
+    .bio {
+      border-radius: 16px;
+      color: rgb(255, 254, 250);
+      font-family: 'M PLUS Rounded 1c', sans-serif;
+      font-weight: 400;
+      font-size: 14px;
+      margin-bottom: 8px;
+      margin-top: 4px;
+      padding: 0 32px;
+    }
+
+    /* Social icons */
+    .socials {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      margin-top: 8px;
+    }
+
+    .socials a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .socials svg {
+      fill: rgb(255, 254, 250);
+      width: 28px;
+      height: 28px;
+      padding: 8px;
+    }
+
+    /* Link buttons */
+    .links {
+      display: grid;
+      grid-template-columns: repeat(1, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 16px;
+    }
+
+    .link-button {
+      display: flex;
+      align-items: center;
+      text-decoration: none;
+      border-radius: 16px;
+      background-color: rgb(255, 254, 250);
+      color: rgb(0, 70, 67);
+      font-family: 'M PLUS Rounded 1c', sans-serif;
+      text-transform: none;
+      box-shadow: none;
+      font-size: 15px;
+      min-height: 65px;
+      padding: 8px;
+      border: 2px solid rgb(0, 70, 67);
+      cursor: pointer;
+      transition: background-color 0.2s, color 0.2s;
+      width: 100%;
+    }
+
+    .link-button:hover {
+      background-color: rgb(0, 70, 67);
+      color: rgb(255, 254, 250);
+    }
+
+    .link-button:hover .link-icon {
+      filter: invert(100%) sepia(0%) saturate(0%) hue-rotate(0deg) brightness(200%) contrast(100%) !important;
+    }
+
+    .link-icon-wrapper {
+      margin-right: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 56px;
+      min-width: 56px;
+    }
+
+    .link-icon {
+      width: 45px;
+      height: 45px;
+      filter: invert(14%) sepia(70%) saturate(4046%) hue-rotate(168deg) brightness(90%) contrast(126%);
+    }
+
+    .link-text-wrapper {
+      width: 100%;
+      min-width: 0;
+      white-space: pre-wrap;
+      text-align: left;
+    }
+
+    .link-text {
+      font-size: 16px;
+      font-weight: 500;
+    }
+
+    /* Desktop responsive */
+    @media (min-width: 720px) {
+      .banner-img {
+        border-radius: 8px;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .card {
+        border-radius: 0;
+        width: 100%;
+      }
+
+      .page-frame {
+        padding-top: 0;
+      }
+    }
+
+    /* Structured Data */
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0,0,0,0);
+      white-space: nowrap;
+      border-width: 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="page-frame">
+    <div class="card">
+      <div class="card-inner">
+        <div class="banner-wrapper">
+          <!-- Banner Image -->
+          <img alt="header banner" class="banner-img" src="images/banner.webp">
+
+          <!-- Profile Avatar -->
+          <div class="avatar-wrapper">
+            <img alt="profile" class="avatar-img" src="images/profile.png">
+          </div>
+
+          <!-- Name & Bio -->
+          <div class="text-center">
+            <div class="name-container">
+              <div class="name-text">Bloom AI</div>
+            </div>
+            <div class="bio">Investing Assistant</div>
+
+            <!-- Social Icons -->
+            <div class="socials">
+              <!-- WhatsApp -->
+              <a href="https://chat.whatsapp.com/F0m0yPWeh4XFu8iAv6Vmrx" aria-label="WhatsApp" rel="noopener noreferrer" target="_blank">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><path d="M100 16.658c-45.949 0-83.333 37.385-83.333 83.334 0 13.647 3.594 26.403 9.424 37.776l-9.034 32.341c-2.104 7.514 5.326 14.943 12.842 12.842l32.365-9.033c11.364 5.817 24.102 9.407 37.736 9.407 45.949 0 83.333-37.384 83.333-83.333S145.949 16.658 100 16.658m0 12.5c39.193 0 70.833 31.64 70.833 70.834 0 39.193-31.64 70.833-70.833 70.833a70.4 70.4 0 0 1-34.407-8.935 6.25 6.25 0 0 0-4.72-.562l-30.778 8.586 8.593-30.762a6.25 6.25 0 0 0-.561-4.728c-5.695-10.209-8.96-21.913-8.96-34.432 0-39.193 31.64-70.834 70.833-70.834M71.834 62.5c-1.329 0-3.476.498-5.306 2.49-1.825 1.984-6.966 6.794-6.966 16.585s7.126 19.248 8.122 20.581c.992 1.321 13.763 22.063 33.993 30.038 16.808 6.625 20.226 5.306 23.876 4.972 3.65-.325 11.778-4.806 13.436-9.456 1.659-4.65 1.66-8.628 1.172-9.448-.496-.83-1.825-1.332-3.817-2.328-1.987-.996-11.765-5.807-13.59-6.47s-3.159-.998-4.484.993-5.136 6.471-6.299 7.796c-1.162 1.334-2.321 1.501-4.313.505-1.996-1.004-8.4-3.1-16.008-9.88-5.916-5.27-9.897-11.785-11.06-13.777-1.157-1.983-.124-3.073.872-4.061.895-.892 1.99-2.32 2.986-3.483.988-1.163 1.315-1.987 1.978-3.312.662-1.321.333-2.488-.163-3.483s-4.365-10.841-6.136-14.779c-1.487-3.308-3.055-3.38-4.476-3.434a101 101 0 0 0-3.817-.05"></path></svg>
+              </a>
+
+              <!-- Discord -->
+              <a href="https://discord.gg/w2Pud2D4Ts" aria-label="Discord" rel="noopener noreferrer" target="_blank">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 127.14 96.36"><path d="M107.7 8.07A105.2 105.2 0 0 0 81.47 0a72 72 0 0 0-3.36 6.83 97.7 97.7 0 0 0-29.11 0A72 72 0 0 0 45.64 0a106 106 0 0 0-26.25 8.09C2.79 32.65-1.71 56.6.54 80.21a105.7 105.7 0 0 0 32.17 16.15 77.7 77.7 0 0 0 6.89-11.11 68.4 68.4 0 0 1-10.85-5.18c.91-.66 1.8-1.34 2.66-2a75.57 75.57 0 0 0 64.32 0c.87.71 1.76 1.39 2.66 2a68.7 68.7 0 0 1-10.87 5.19 77 77 0 0 0 6.89 11.1 105.3 105.3 0 0 0 32.19-16.14c2.64-27.38-4.51-51.11-18.9-72.15M42.45 65.69C36.18 65.69 31 60 31 53s5-12.74 11.43-12.74S54 46 53.89 53s-5.05 12.69-11.44 12.69m42.24 0C78.41 65.69 73.25 60 73.25 53s5-12.74 11.44-12.74S96.23 46 96.12 53s-5.04 12.69-11.43 12.69"></path></svg>
+              </a>
+
+              <!-- X / Twitter -->
+              <a href="https://twitter.com/investwithbloom" aria-label="Twitter" rel="noopener noreferrer" target="_blank">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"></path></svg>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Link Buttons -->
+        <div class="links">
+          <a class="link-button" href="https://apps.apple.com/us/app/bloom-ai-investing-assistant/id1436348671" aria-label="Get the app for iPhone" target="_blank" rel="noopener noreferrer">
+            <div class="link-icon-wrapper">
+              <img alt="Apple" class="link-icon" src="images/apple.svg">
+            </div>
+            <div class="link-text-wrapper">
+              <div class="link-text">Get the app for iPhone</div>
+            </div>
+          </a>
+
+          <a class="link-button" href="https://play.google.com/store/apps/details?id=com.bloom.invest&hl=en_US" aria-label="Get the app for Android" target="_blank" rel="noopener noreferrer">
+            <div class="link-icon-wrapper">
+              <img alt="Google Play" class="link-icon" src="images/googleplay.svg">
+            </div>
+            <div class="link-text-wrapper">
+              <div class="link-text">Get the app for Android</div>
+            </div>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org/",
+    "@type": "ProfilePage",
+    "name": "Bloom AI: Investing Assistant",
+    "headline": "Bloom AI: Investing Assistant",
+    "abstract": "The most powerful way to invest with AI",
+    "url": "https://investwithbloom.com",
+    "description": "The most powerful way to invest with AI",
+    "image": "images/profile.png",
+    "mainEntity": {
+      "@type": "Person",
+      "name": "@bloom_invest",
+      "alternateName": "@bloom_invest",
+      "identifier": "bloom_invest",
+      "description": "The most powerful way to invest with AI",
+      "sameAs": ["https://twitter.com/investwithbloom"],
+      "url": "https://investwithbloom.com",
+      "mainEntityOfPage": "https://investwithbloom.com"
+    },
+    "significantLink": "https://apps.apple.com/us/app/bloom-ai-investing-assistant/id1436348671"
+  }
+  </script>
+</body>
+</html>
